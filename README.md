@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/banner.png" alt="Blockbuster MCP" width="720"></p>
+
 # Blockbuster MCP
 
 A small Minecraft mod that starts a [Model Context Protocol](https://modelcontextprotocol.io) server inside the game, so an AI assistant such as Claude can look at your world and control it while you play.
@@ -9,7 +11,22 @@ It was written for [Blockbuster](https://github.com/mchorse/blockbuster) but doe
 | `blockbuster-mcp` | NeoForge 21.1.x | 1.21.1 | 21 |
 | `blockbuster-mcp-fabric` | Fabric Loader 0.15+ (no Fabric API needed) | 1.20.4 | 17 |
 
+## Screenshots
+
+Built, lit and populated entirely through `mc_run_command` in plain Minecraft 1.20.4 (Fabric, no other mods), photographed with `mc_screenshot`:
+
+<p>
+  <img src="docs/images/ingame-day.png" alt="A house built through MCP commands, day" width="49%">
+  <img src="docs/images/ingame-night.png" alt="The same house at night" width="49%">
+</p>
+
+## How it works
+
+<img src="docs/images/how-it-works.png" alt="AI assistant to Blockbuster MCP to Minecraft" width="720">
+
 ## Tools
+
+<img src="docs/images/tools.png" alt="List of the 18 tools" width="560">
 
 - **Game:** `mc_status`, `mc_run_command`, `mc_get_players`
 - **Client:** `mc_open_world`, `mc_disconnect`, `mc_screenshot`, `mc_key`, `mc_type`, `mc_click`, `mc_mouse_hold`, `mc_run_client_command`

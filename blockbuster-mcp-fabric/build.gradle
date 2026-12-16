@@ -51,3 +51,15 @@ jar {
         rename { "${it}_blockbuster_mcp" }
     }
 }
+
+/* Optional: ./gradlew runClient -PwindowSize=1600x900 */
+loom {
+    runs {
+        client {
+            if (project.hasProperty('windowSize')) {
+                def size = project.property('windowSize').split('x')
+                programArgs '--width', size[0], '--height', size[1]
+            }
+        }
+    }
+}
