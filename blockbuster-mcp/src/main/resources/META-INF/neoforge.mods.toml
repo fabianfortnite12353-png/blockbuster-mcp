@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "blockbuster_mcp"
+version = "${mod_version}"
+displayName = "Blockbuster MCP"
+logoFile = "logo.png"
+authors = "Blockbuster NeoForge port"
+description = '''Model Context Protocol (MCP) server inside Minecraft. Lets an AI assistant such as Claude inspect and control the game: run commands, look at players, take screenshots and drive Blockbuster scenes, recordings and custom models.'''
+
+[[dependencies.blockbuster_mcp]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.blockbuster_mcp]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.blockbuster_mcp]]
+modId = "blockbuster"
+type = "optional"
+versionRange = "[2.7,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,44 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+base {
+    archivesName = 'blockbuster-mcp'
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = file('run')
+        }
+        server {
+            server()
+            gameDirectory = file('run-server')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "blockbuster_mcp" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Der MCP-Mod ist absichtlich unabhaengig vom Blockbuster-Code (nur Vanilla/NeoForge-API), damit er auch
+// ohne Blockbuster laeuft; Blockbuster-Werkzeuge arbeiten ueber Befehle und das Dateilayout.
+
+tasks.withType(ProcessResources).configureEach {
+    var props = [
+        mod_version: project.version,
+        mc_version : project.minecraft_version,
+        neo_version: project.neo_version
+    ]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}
