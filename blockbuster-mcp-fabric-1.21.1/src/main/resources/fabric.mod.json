@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "blockbuster_mcp",
+	"version": "${version}",
+	"name": "Blockbuster MCP",
+	"description": "Model Context Protocol server inside Minecraft. Lets an AI assistant such as Claude run commands, take screenshots, press keys and drive Blockbuster scenes, recordings and custom models.",
+	"authors": [
+		"Blockbuster NeoForge port"
+	],
+	"contact": {
+		"sources": "https://github.com/mchorse/blockbuster"
+	},
+	"license": "GPL-3.0-only",
+	"icon": "assets/blockbuster_mcp/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"mchorse.blockbuster.mcp.BlockbusterMcp"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21"
+	},
+	"suggests": {
+		"blockbuster": "*"
+	}
+}

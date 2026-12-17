@@ -1,0 +1,69 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+
+version = project.mod_version
+group = 'mchorse.blockbuster'
+
+base {
+    archivesName = 'blockbuster-mcp-fabric-1.21.1'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+/* The protocol, HTTP server and tool plumbing do not touch Minecraft and are shared with the NeoForge module. */
+def sharedFiles = ['McpHttpServer', 'McpProtocol', 'McpRuntime', 'Schema', 'Tool', 'ToolResult']
+def sharedOut = layout.buildDirectory.dir('generated/shared')
+
+tasks.register('syncShared', Copy) {
+    from('../blockbuster-mcp/src/main/java/mchorse/blockbuster/mcp') {
+        include sharedFiles.collect { it + '.java' }
+    }
+    into sharedOut.map { it.dir('mchorse/blockbuster/mcp') }
+}
+
+sourceSets.main.java.srcDir(sharedOut)
+tasks.named('compileJava') { dependsOn 'syncShared' }
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn 'syncShared' }
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    from('../LICENSE') {
+        rename { "${it}_blockbuster_mcp" }
+    }
+}
+
+/* Optional: ./gradlew runClient -PwindowSize=1600x900 */
+loom {
+    runs {
+        client {
+            if (project.hasProperty('windowSize')) {
+                def size = project.property('windowSize').split('x')
+                programArgs '--width', size[0], '--height', size[1]
+            }
+        }
+    }
+}
